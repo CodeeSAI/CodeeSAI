@@ -33,24 +33,30 @@ for(let ring=0;ring<25;ring++){
     const step=2*Math.PI/total;
     const a=step*(k+ring*.21)+1.5;
     const d=Array.from({length:6},(_,i)=>point(a+step*(i*.182))).join(' ');
-    paths+='<polyline points="'+d+'" stroke="'+colors[v]+'" stroke-width="'+(v?4.2:2.6)+'"><title>'+date+' / '+v+'</title></polyline>\n';
+    const highlight='class="week" style="animation-delay:'+num(Math.floor((j-1)/7)*.3)+'s"';
+    paths+='<polyline '+highlight+' points="'+d+'" stroke="'+colors[v]+'" stroke-width="'+(v?4.2:2.6)+'"><title>'+date+' / '+v+'</title></polyline>\n';
   }
 }
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-label="Contribution fingerprint, ${active} active days">
-<title>CodeeSAI / public contribution calendar</title>
-<defs><radialGradient id="red"><stop stop-color="#49170d"/><stop offset="1" stop-color="#100e0d"/></radialGradient>
-<linearGradient id="light" x2="0" y2="1"><stop stop-color="#ff6838" stop-opacity="0"/><stop offset=".98" stop-color="#ff6838" stop-opacity=".16"/><stop offset="1" stop-color="#ffbe71"/></linearGradient></defs>
-<style>text{font-family:Arial,Helvetica,sans-serif;fill:#faf5ee}.small{font:18px monospace;letter-spacing:2px;fill:#ff8251}.scan{animation:sweep 7s ease-in-out infinite;opacity:0}@keyframes sweep{0%{transform:translateY(-80px);opacity:0}15%,66%{opacity:1}82%,100%{transform:translateY(444px);opacity:0}}@media(prefers-reduced-motion:reduce){.scan{animation:none}}</style>
-<rect width="1080" height="480" fill="#100e0d"/><ellipse cx="811" cy="240" rx="265" ry="236" fill="url(#red)"/>
-<text x="54" y="66" class="small">GITHUB  /  365 DAYS</text>
-<g font-size="72" font-weight="bold" letter-spacing="-3"><text x="50" y="165">My code,</text><text x="50" y="239">in one print.</text></g>
-<text x="54" y="304" font-size="28">${active} active days</text>
-<text x="54" y="347" font-size="22" opacity=".8">One segment per day. Brighter marks</text>
-<text x="54" y="377" font-size="22" opacity=".8">mean more contributions.</text>
-<text x="54" y="437" class="small">${days[0][0]}  —  ${days.at(-1)[0]}</text>
-<g transform="translate(811 252) rotate(24)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
-<path d="M629 42h-38v38m0 320v38h38m356 0h38v-38m0-320V42h-38" stroke="#997363" fill="none"/>
-<rect x="592" width="430" height="80" class="scan" fill="url(#light)"/>
+const grid=days.map(([date,v],i)=>{
+  const week=Math.floor(i/7);
+  return '<rect class="week" style="animation-delay:'+num(week*.3)+'s" x="'+(48+week*11)+'" y="'+(201+(i%7)*11)+'" width="9" height="9" rx="1" fill="'+colors[v]+'"><title>'+date+'</title></rect>'
+}).join('');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="364" viewBox="0 0 1080 364">
+<title>${active} active days in the past year</title>
+<style>
+text{font-family:monospace;fill:#fff4dd}
+@media(prefers-reduced-motion:no-preference){
+  .week{animation:trace 15.9s linear infinite}
+  @keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#fff1bc;stroke-width:5}}
+}
+</style>
+<rect width="1080" height="364" fill="#0c0908"/>
+<text x="48" y="68" font-size="26" letter-spacing="2" style="fill:#ff7944">LAST 365 DAYS</text>
+<text x="43" y="154" font-size="70" font-weight="bold" letter-spacing="-4">${active} active days</text>
+${grid}
+<text x="48" y="326" font-size="22">${days[0][0]}</text>
+<text x="630" y="326" font-size="22" text-anchor="end">${days.at(-1)[0]}</text>
+<g transform="translate(856 194) rotate(24) scale(.82)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
 </svg>`;
 writeFileSync('art/activity.svg',svg);
 console.log('Active days:',active,'through',days.at(-1)[0]);
