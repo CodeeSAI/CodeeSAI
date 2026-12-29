@@ -41,22 +41,50 @@ const grid=days.map(([date,v],i)=>{
   const week=Math.floor(i/7);
   return '<rect class="week" style="animation-delay:'+num(week*.3)+'s" x="'+(48+week*11)+'" y="'+(201+(i%7)*11)+'" width="9" height="9" rx="1" fill="'+colors[v]+'"><title>'+date+'</title></rect>'
 }).join('');
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="364" viewBox="0 0 1080 364">
-<title>${active} active days in the past year</title>
+// Only use anonymous calendar totals. Never add the restricted count again.
+const counts=new Map();
+for(const [,id,n] of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions? on /gi))
+  counts.set(id,n.toLowerCase()==='no'?0:Number(n.replaceAll(',','')));
+const daily=new Map();
+for(const [cell] of html.matchAll(/<td\b[^>]*>/gi)){
+  const date=cell.match(/data-date="([^"]+)"/)?.[1], id=cell.match(/\bid="([^"]+)"/)?.[1];
+  if(date && counts.has(id)) daily.set(date,counts.get(id));
+}
+let total=0,best=0,run=0;
+for(const [day,v] of days){
+  const n=daily.get(day);
+  if(!Number.isInteger(n)||Boolean(v)!==Boolean(n)) throw Error('Calendar counts unavailable. Keeping existing artwork.');
+  total+=n;
+  run=n?run+1:0;
+  best=Math.max(run,best);
+}
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="404" viewBox="0 0 1080 404">
+<title>R Sai Ganesh • ${total} contributions in 365 days • ${active} active days • best streak ${best} days</title>
+<defs>
+<linearGradient id="laser" x2="0" y2="1"><stop stop-color="#ff1700" stop-opacity="0"/><stop offset=".92" stop-color="#ff2a00" stop-opacity=".26"/><stop offset=".98" stop-color="#ff3000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ff3e0e" stop-opacity=".68"/><stop offset="1" stop-color="#ff1700" stop-opacity="0"/></radialGradient>
+</defs>
 <style>
-text{font-family:monospace;fill:#fff4dd}
+text{font-family:monospace;fill:#f4f2ee}
+.scan{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-  .week{animation:trace 15.9s linear infinite}
-  @keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#fff1bc;stroke-width:5}}
+.week{animation:trace 15.9s linear infinite}
+@keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#fff1bc;stroke-width:5}}
+.scan{animation:read 5.3s ease-in-out infinite alternate}
+@keyframes read{0%{transform:translateY(-30px)}10%,90%{opacity:1}100%{transform:translateY(311px)}}
 }
 </style>
-<rect width="1080" height="364" fill="#0c0908"/>
-<text x="48" y="68" font-size="26" letter-spacing="2" style="fill:#ff7944">LAST 365 DAYS</text>
-<text x="43" y="154" font-size="70" font-weight="bold" letter-spacing="-4">${active} active days</text>
-${grid}
-<text x="48" y="326" font-size="22">${days[0][0]}</text>
-<text x="630" y="326" font-size="22" text-anchor="end">${days.at(-1)[0]}</text>
-<g transform="translate(856 194) rotate(24) scale(.82)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
+<rect width="1080" height="404" fill="#060606"/>
+<text x="48" y="60" font-size="22" letter-spacing="3" style="fill:#ff754c">R SAI GANESH   /   365 DAYS</text>
+<text x="42" y="144" font-size="71" font-weight="bold" letter-spacing="-4">${total}</text>
+<text x="${60+String(total).length*40}" y="140" font-size="37">contributions</text>
+<text x="47" y="203" font-size="26">${active} active days · Best streak ${best} days</text>
+<g transform="translate(0 46)">${grid}</g>
+<text x="48" y="372" font-size="22">${days[0][0]}</text>
+<text x="630" y="372" font-size="22" text-anchor="end">${days.at(-1)[0]}</text>
+<g transform="translate(856 215) rotate(24) scale(.85)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
+<path d="M704 29h-27v27m0 292v27h27m302 0h27v-27m0-292V29h-27" fill="none" stroke="#ff6231" stroke-width="2"/>
+<g class="scan"><ellipse cx="855" cy="60" rx="213" ry="19" fill="url(#glow)"/><rect x="677" width="356" height="60" fill="url(#laser)"/><path d="M670 60h370" stroke="#fff5eb" stroke-width="1.5"/></g>
 </svg>`;
 writeFileSync('art/activity.svg',svg);
-console.log('Active days:',active,'through',days.at(-1)[0]);
+console.log({total,active,best,end:days.at(-1)[0]});

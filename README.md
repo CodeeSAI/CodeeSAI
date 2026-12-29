@@ -2,7 +2,11 @@
 
 **[rsaiganesh.netlify.app ↗](https://rsaiganesh.netlify.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/rsaiganesh333/)　 ·　 [Email](mailto:rsaiganesh2008@gmail.com)
 
-I’m Sai. I like building apps that remember where you left off, whether that’s a film you saved for the weekend or a half-written review on a laptop that just went offline.
+### About me
+
+I’m Sai Ganesh. I design interfaces in **Figma** and build web apps with **TypeScript, React and Node.js**. I’m especially interested in what happens when someone closes a tab, loses their connection or switches devices halfway through a task.
+
+For **DraftLatch**, that meant saving the exact words a reviewer had highlighted. For **CineMatch**, it meant letting someone keep a watchlist without creating an account.
 
 ### Selected projects
 
@@ -24,11 +28,11 @@ Resume a release review on another device, right down to the text you highlighte
 
 </details>
 
-### Contribution fingerprint
+### Contributions
 
-Each mark represents one day on my public GitHub calendar. Watch a week light up on the left and find the same days in the fingerprint.
+Each week lights up in the calendar and the fingerprint together. The total includes public and private work.
 
-<a href="https://github.com/CodeeSAI/CodeeSAI/blob/main/.github/print.mjs"><img src="art/activity.svg" width="100%" alt="Animated calendar and fingerprint of the last 365 days. Open the code that draws it."></a>
+<img src="art/activity.svg" width="100%" alt="Rolling 365-day contribution total, active days and longest streak. The calendar and fingerprint highlight the same week.">
 
 <img src="art/tools.svg" width="100%" alt="HTML, CSS, JavaScript, TypeScript, Node.js, Firebase, Netlify, Git, GitHub, VS Code and Figma.">
 
