@@ -1,23 +1,20 @@
-<a href="https://rsaiganesh.netlify.app/"><img src="art/identity.svg" width="100%" alt="R Sai Ganesh, software developer. Open my portfolio."></a>
+<a href="https://rsaiganesh.netlify.app/"><img src="art/identity.svg" width="100%" alt="R Sai Ganesh — Full-stack developer. Open my portfolio."></a>
 
-**[rsaiganesh.netlify.app ↗](https://rsaiganesh.netlify.app/)**　 ·　 [LinkedIn](https://www.linkedin.com/in/rsaiganesh333/)　 ·　 [Email](mailto:rsaiganesh2008@gmail.com)
+<a href="https://rsaiganesh.netlify.app/"><img src="art/portfolio.svg" width="33%" alt="Portfolio — rsaiganesh.netlify.app"></a><a href="https://www.linkedin.com/in/rsaiganesh333/"><img src="art/linkedin.svg" width="33%" alt="LinkedIn"></a><a href="mailto:rsaiganesh2008@gmail.com"><img src="art/email.svg" width="33%" alt="Email Sai"></a>
+
+<img align="right" width="19%" src="art/cubes.svg" alt="">
 
 ### About me
 
-I’m Sai Ganesh. I design interfaces in **Figma** and build web apps with **TypeScript, React and Node.js**. I’m especially interested in what happens when someone closes a tab, loses their connection or switches devices halfway through a task.
+I’m Sai Ganesh. I work mostly in **React and TypeScript**, from the first wireframe in **Figma** to the API behind it.
 
-For **DraftLatch**, that meant saving the exact words a reviewer had highlighted. For **CineMatch**, it meant letting someone keep a watchlist without creating an account.
+One detail I’m proud of in DraftLatch is the way it remembers a text selection. You can highlight a sentence on your laptop, pick up your phone and continue reviewing from that same line.
 
 ### Selected projects
 
-**[MindSathi](https://github.com/CodeeSAI/MindSathi)**　[Try it ↗](https://mind-sathi-pi.vercel.app/)  
-Memory exercises for older adults, with daily reminders and a shared view for caregivers.
-
-**[CineMatch](https://github.com/CodeeSAI/CineMatch)**　[Try it ↗](https://cine-match-eight-swart.vercel.app/)  
-Pick a film by mood or language. Your watchlist stays in your browser without a sign-in.
-
-**[DraftLatch](https://github.com/CodeeSAI/SNH-StateSync)**　[Try it ↗](https://resumepoint.green-space-2bf.workers.dev/)  
-Resume a release review on another device, right down to the text you highlighted.
+<a href="https://github.com/CodeeSAI/MindSathi"><img src="art/mindsathilink.svg" width="74%" alt="MindSathi — Memory games &amp; caregiver support. Open repository."></a><a href="https://mind-sathi-pi.vercel.app/"><img src="art/demo.svg" width="24%" alt="Open MindSathi live"></a>
+<a href="https://github.com/CodeeSAI/CineMatch"><img src="art/cinematchlink.svg" width="74%" alt="CineMatch — Film discovery &amp; watchlists. Open repository."></a><a href="https://cine-match-eight-swart.vercel.app/"><img src="art/demo.svg" width="24%" alt="Open CineMatch live"></a>
+<a href="https://github.com/CodeeSAI/SNH-StateSync"><img src="art/draftlatchlink.svg" width="74%" alt="DraftLatch — Offline release reviews. Open repository."></a><a href="https://resumepoint.green-space-2bf.workers.dev/"><img src="art/demo.svg" width="24%" alt="Open DraftLatch live"></a>
 
 <details>
 <summary>See the three interfaces</summary>
@@ -28,12 +25,21 @@ Resume a release review on another device, right down to the text you highlighte
 
 </details>
 
+<img src="art/tools.svg" width="100%" alt="My development stack, from interface design to deployment">
+
+<details>
+<summary>All 20 tools and technologies</summary>
+
+- **Interfaces** · React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS
+- **Backend and hosting** · Node.js, Firebase, Cloudflare Workers, Netlify
+- **Build and testing** · Vite, npm, Vitest, Playwright
+- **Design and interactions** · Figma, Motion, React Router
+- **Development** · Git, GitHub, VS Code
+
+</details>
+
 ### Contributions
 
-Each week lights up in the calendar and the fingerprint together. The total includes public and private work.
+<img src="art/activity.svg" width="100%" alt="Contribution calendar and animated fingerprint, with active days and longest streak">
 
-<img src="art/activity.svg" width="100%" alt="Rolling 365-day contribution total, active days and longest streak. The calendar and fingerprint highlight the same week.">
-
-<img src="art/tools.svg" width="100%" alt="HTML, CSS, JavaScript, TypeScript, Node.js, Firebase, Netlify, Git, GitHub, VS Code and Figma.">
-
-<a href="https://rsaiganesh.netlify.app/"><img src="art/portfolio.svg" width="33%" alt="Visit my portfolio"></a><a href="https://www.linkedin.com/in/rsaiganesh333/"><img src="art/linkedin.svg" width="33%" alt="Connect on LinkedIn"></a><a href="mailto:rsaiganesh2008@gmail.com"><img src="art/email.svg" width="33%" alt="Email R Sai Ganesh"></a>
+Each mark represents one day. The calendar and fingerprint light up a week at a time, including contributions to private repositories.
