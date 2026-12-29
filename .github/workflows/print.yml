@@ -1,5 +1,8 @@
 name: Refresh contribution print
 on:
+  push:
+    branches: [main]
+    paths: ['.github/print.mjs', '.github/workflows/print.yml']
   schedule:
     - cron: '27 * * * *'
   workflow_dispatch:

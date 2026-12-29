@@ -1,4 +1,4 @@
-// Build a symbolic print from GitHub's public calendar. No biometric input.
+// Graph only the calendar GitHub makes public.
 import {readFileSync,writeFileSync} from 'node:fs';
 let html;
 if (process.argv[2]) html=readFileSync(process.argv[2],'utf8');
@@ -17,30 +17,6 @@ const days=[...calendar.entries()].sort(([a],[b])=>a.localeCompare(b)).slice(-36
 if(days.length!==365 || days.some(([d],i)=>Date.parse(d)!==Date.parse(days[0][0])+i*86400000))
   throw new Error('Unexpected calendar. Keeping last good print.');
 const active=days.filter(([,v])=>v>0).length;
-const colors=['#343434','#666666','#999999','#c9c9c9','#f8f8f8'];
-const num=n=>n.toFixed(1);
-let paths='',j=0;
-for(let ring=0;ring<25;ring++){
-  const total=ring<10?14:15;
-  const r=12+ring*6.65;
-  const point=t=>{
-    const x=r*Math.cos(t)*(1-.09*Math.sin(t))+.10*r*Math.sin(2*t);
-    const y=r*1.18*Math.sin(t)+.17*r*Math.cos(2*t)+.08*r*Math.sin(t*3);
-    return num(x)+','+num(y);
-  };
-  for(let k=0;k<total;k++){
-    const [date,v]=days[j++];
-    const step=2*Math.PI/total;
-    const a=step*(k+ring*.21)+1.5;
-    const d=Array.from({length:6},(_,i)=>point(a+step*(i*.182))).join(' ');
-    const highlight='class="week" style="animation-delay:'+num(Math.floor((j-1)/7)*.3)+'s"';
-    paths+='<polyline '+highlight+' points="'+d+'" stroke="'+colors[v]+'" stroke-width="'+(v?4.2:2.6)+'"><title>'+date+' / '+v+'</title></polyline>\n';
-  }
-}
-const grid=days.map(([date,v],i)=>{
-  const week=Math.floor(i/7);
-  return '<rect class="week" style="animation-delay:'+num(week*.3)+'s" x="'+(48+week*11)+'" y="'+(201+(i%7)*11)+'" width="9" height="9" rx="1" fill="'+colors[v]+'"><title>'+date+'</title></rect>'
-}).join('');
 // Only use anonymous calendar totals. Never add the restricted count again.
 const counts=new Map();
 for(const [,id,n] of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions? on /gi))
@@ -58,33 +34,63 @@ for(const [day,v] of days){
   run=n?run+1:0;
   best=Math.max(run,best);
 }
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="404" viewBox="0 0 1080 404">
-<title>R Sai Ganesh • ${total} contributions in 365 days • ${active} active days • best streak ${best} days</title>
+
+const buckets=new Map();
+for(const [date,v] of days){
+  const month=date.slice(0,7);
+  buckets.set(month,(buckets.get(month)||0)+(v?1:0));
+}
+const entries=[...buckets],step=900/(entries.length-1);
+const floor=277,unit=Math.min(11,164/Math.max(1,...buckets.values()));
+const points=entries.map(([date,n],i)=>({x:Math.round(50+step*i),y:floor-Math.round(n*unit),date,n}));
+const line=points.map(({x,y},i)=>{
+ if(!i)return 'M'+x+' '+y;
+ const prev=points[i-1],mid=(prev.x+x)/2;
+ return 'C'+mid+' '+prev.y+' '+mid+' '+y+' '+x+' '+y;
+}).join(' ');
+const buildings=points.map(({x,y,date,n},i)=>{
+ const h=floor-y,delay=(i*3.6/(entries.length-1)).toFixed(2);
+ const month=new Date(date+'-01').toLocaleString('en',{month:'short',timeZone:'UTC'});
+ let windows='';
+ for(let row=0;row<n;row++){
+   for(let col=0;col<5;col++){
+     const lit=(row*13+col*7+i*5+row*col)%11;
+     windows+='<rect x="'+(col*10-23)+'" y="'+(-(row+1)*unit+unit*.23).toFixed(1)+'" width="6" height="'+(unit*.51).toFixed(1)+'" rx=".8" fill="'+(lit<4?'#245842':lit<8?'#49c87f':'#bdffd3')+'"/>';
+   }
+ }
+ return `<g transform="translate(${x} ${floor})"><title>${date} · ${n} active days</title>
+ ${n?`<g class="building" style="animation-delay:${delay}s"><rect x="-28" y="-${h}" width="56" height="${h}" fill="url(#glass)" stroke="#399662"/><g class="lights" style="animation-delay:${delay}s">${windows}</g><path d="M-28 -${h}h56" stroke="#97ffb6" stroke-width="3"/></g>`:''}
+ <text y="36">${month}</text><text y="-${h+16}" fill="white">${n}</text></g>`;
+}).join('');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365">
+<title>${total} contributions in the past 365 days. Each lit floor represents one active day.</title>
 <defs>
-<linearGradient id="laser" x2="0" y2="1"><stop stop-color="#949494" stop-opacity="0"/><stop offset=".92" stop-color="#949494" stop-opacity=".26"/><stop offset=".98" stop-color="#949494"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#9a9a9a" stop-opacity=".68"/><stop offset="1" stop-color="#949494" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#145a36"/><stop offset="1" stop-color="#092017"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#baffcd"/><stop offset="1" stop-color="#40ff84" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
-text{font-family:monospace;fill:#f1f1f1}
-.scan{opacity:0}
+text{font:24px Arial,sans-serif}
+.tip{offset-path:path("${line}");opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.week{animation:trace 15.9s linear infinite}
-@keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#e3e3e3;stroke-width:5}}
-.scan{animation:read 5.3s ease-in-out infinite alternate}
-@keyframes read{0%{transform:translateY(-30px)}10%,90%{opacity:1}100%{transform:translateY(311px)}}
-}
-</style>
-<rect width="1080" height="404" fill="#060606"/>
-<text x="48" y="60" font-size="22" letter-spacing="3" style="fill:#b4b4b4">R SAI GANESH   /   365 DAYS</text>
-<text x="42" y="144" font-size="71" font-weight="bold" letter-spacing="-4">${total}</text>
-<text x="${60+String(total).length*40}" y="140" font-size="37">contributions</text>
-<text x="47" y="203" font-size="26">${active} active days · Best streak ${best} days</text>
-<g transform="translate(0 46)">${grid}</g>
-<text x="48" y="372" font-size="22">${days[0][0]}</text>
-<text x="630" y="372" font-size="22" text-anchor="end">${days.at(-1)[0]}</text>
-<g transform="translate(856 215) rotate(24) scale(.85)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
-<path d="M704 29h-27v27m0 292v27h27m302 0h27v-27m0-292V29h-27" fill="none" stroke="#a8a8a8" stroke-width="2"/>
-<g class="scan"><ellipse cx="855" cy="60" rx="213" ry="19" fill="url(#glow)"/><rect x="677" width="356" height="60" fill="url(#laser)"/><path d="M670 60h370" stroke="#f7f7f7" stroke-width="1.5"/></g>
+.building{animation:build 10s cubic-bezier(.24,.72,.24,1) infinite both}
+.lights{animation:light 10s linear infinite both}
+.trace{animation:draw 10s linear infinite}
+.tip{animation:ride 10s linear infinite}
+@keyframes build{0%,99%,100%{transform:scaleY(.02)}11%,93%{transform:scaleY(1)}}
+@keyframes light{0%,99%,100%{opacity:0}11%,50%{opacity:1}65%{opacity:.62}82%,93%{opacity:1}}
+@keyframes draw{0%,11%{stroke-dashoffset:1}49%,100%{stroke-dashoffset:0}0%,89%{opacity:1}98%,100%{opacity:0}}
+@keyframes ride{0%,11%{offset-distance:0%;opacity:0}13%,49%{opacity:1}49%,100%{offset-distance:100%}60%,100%{opacity:0}}
+}</style>
+<rect width="1000" height="365" rx="18" fill="#0b0b0b"/>
+<text x="30" y="49" style="font:bold 33px Arial" fill="white">${total} contributions</text>
+<text x="970" y="48" text-anchor="end" fill="#dedede">${active} active days · Best streak ${best} days</text>
+${[0,1,2,3,4].map(i=>'<path d="M28 '+(floor-i*47)+'H972" stroke="#262a27"/>').join('')}
+<g text-anchor="middle" fill="#ccc">${buildings}</g>
+<path d="${line}" fill="none" stroke="#39664c" stroke-width="3"/>
+<path class="trace" d="${line}" fill="none" stroke="#72f59a" stroke-width="4" pathLength="1" stroke-dasharray="1"/>
+${points.map(({x,y})=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#e2ffeb"/>').join('')}
+<g class="tip"><circle r="24" fill="url(#halo)"/><circle r="6" fill="white"/></g>
+<text x="30" y="347" style="font-size:20px" fill="#aaa">${days[0][0]} — ${days.at(-1)[0]}</text>
 </svg>`;
-writeFileSync('art/activity.svg',svg);
-console.log({total,active,best,end:days.at(-1)[0]});
+writeFileSync('art/activity.svg',svg.replace(/[ \t]+$/gm,""));
+console.log({total,active,best,months:entries.length});
