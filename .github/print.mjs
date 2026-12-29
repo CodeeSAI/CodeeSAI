@@ -17,7 +17,7 @@ const days=[...calendar.entries()].sort(([a],[b])=>a.localeCompare(b)).slice(-36
 if(days.length!==365 || days.some(([d],i)=>Date.parse(d)!==Date.parse(days[0][0])+i*86400000))
   throw new Error('Unexpected calendar. Keeping last good print.');
 const active=days.filter(([,v])=>v>0).length;
-const colors=['#484440','#ab4225','#fe592b','#ff9962','#ffe5bd'];
+const colors=['#343434','#666666','#999999','#c9c9c9','#f8f8f8'];
 const num=n=>n.toFixed(1);
 let paths='',j=0;
 for(let ring=0;ring<25;ring++){
@@ -61,21 +61,21 @@ for(const [day,v] of days){
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="404" viewBox="0 0 1080 404">
 <title>R Sai Ganesh • ${total} contributions in 365 days • ${active} active days • best streak ${best} days</title>
 <defs>
-<linearGradient id="laser" x2="0" y2="1"><stop stop-color="#ff1700" stop-opacity="0"/><stop offset=".92" stop-color="#ff2a00" stop-opacity=".26"/><stop offset=".98" stop-color="#ff3000"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#ff3e0e" stop-opacity=".68"/><stop offset="1" stop-color="#ff1700" stop-opacity="0"/></radialGradient>
+<linearGradient id="laser" x2="0" y2="1"><stop stop-color="#949494" stop-opacity="0"/><stop offset=".92" stop-color="#949494" stop-opacity=".26"/><stop offset=".98" stop-color="#949494"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#9a9a9a" stop-opacity=".68"/><stop offset="1" stop-color="#949494" stop-opacity="0"/></radialGradient>
 </defs>
 <style>
-text{font-family:monospace;fill:#f4f2ee}
+text{font-family:monospace;fill:#f1f1f1}
 .scan{opacity:0}
 @media(prefers-reduced-motion:no-preference){
 .week{animation:trace 15.9s linear infinite}
-@keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#fff1bc;stroke-width:5}}
+@keyframes trace{0%,2.8%,100%{opacity:1} .45%,1.85%{stroke:#e3e3e3;stroke-width:5}}
 .scan{animation:read 5.3s ease-in-out infinite alternate}
 @keyframes read{0%{transform:translateY(-30px)}10%,90%{opacity:1}100%{transform:translateY(311px)}}
 }
 </style>
 <rect width="1080" height="404" fill="#060606"/>
-<text x="48" y="60" font-size="22" letter-spacing="3" style="fill:#ff754c">R SAI GANESH   /   365 DAYS</text>
+<text x="48" y="60" font-size="22" letter-spacing="3" style="fill:#b4b4b4">R SAI GANESH   /   365 DAYS</text>
 <text x="42" y="144" font-size="71" font-weight="bold" letter-spacing="-4">${total}</text>
 <text x="${60+String(total).length*40}" y="140" font-size="37">contributions</text>
 <text x="47" y="203" font-size="26">${active} active days · Best streak ${best} days</text>
@@ -83,8 +83,8 @@ text{font-family:monospace;fill:#f4f2ee}
 <text x="48" y="372" font-size="22">${days[0][0]}</text>
 <text x="630" y="372" font-size="22" text-anchor="end">${days.at(-1)[0]}</text>
 <g transform="translate(856 215) rotate(24) scale(.85)" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</g>
-<path d="M704 29h-27v27m0 292v27h27m302 0h27v-27m0-292V29h-27" fill="none" stroke="#ff6231" stroke-width="2"/>
-<g class="scan"><ellipse cx="855" cy="60" rx="213" ry="19" fill="url(#glow)"/><rect x="677" width="356" height="60" fill="url(#laser)"/><path d="M670 60h370" stroke="#fff5eb" stroke-width="1.5"/></g>
+<path d="M704 29h-27v27m0 292v27h27m302 0h27v-27m0-292V29h-27" fill="none" stroke="#a8a8a8" stroke-width="2"/>
+<g class="scan"><ellipse cx="855" cy="60" rx="213" ry="19" fill="url(#glow)"/><rect x="677" width="356" height="60" fill="url(#laser)"/><path d="M670 60h370" stroke="#f7f7f7" stroke-width="1.5"/></g>
 </svg>`;
 writeFileSync('art/activity.svg',svg);
 console.log({total,active,best,end:days.at(-1)[0]});

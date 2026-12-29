@@ -1,8 +1,8 @@
-<a href="https://rsaiganesh.netlify.app/"><img src="art/identity.svg" width="100%" alt="R Sai Ganesh — Full-stack developer. Open my portfolio."></a>
+<p align="center"><a href="https://rsaiganesh.netlify.app/"><img src="art/identity.svg" width="560" alt="R Sai Ganesh — Full-stack developer. Open my portfolio."></a></p>
 
-<a href="https://rsaiganesh.netlify.app/"><img src="art/portfolio.svg" width="33%" alt="Portfolio — rsaiganesh.netlify.app"></a><a href="https://www.linkedin.com/in/rsaiganesh333/"><img src="art/linkedin.svg" width="33%" alt="LinkedIn"></a><a href="mailto:rsaiganesh2008@gmail.com"><img src="art/email.svg" width="33%" alt="Email Sai"></a>
+<p align="center"><a href="https://rsaiganesh.netlify.app/"><img src="art/portfolio.svg" width="98" alt="Portfolio — rsaiganesh.netlify.app"></a><a href="https://www.linkedin.com/in/rsaiganesh333/"><img src="art/linkedin.svg" width="98" alt="LinkedIn"></a><a href="mailto:rsaiganesh2008@gmail.com"><img src="art/email.svg" width="98" alt="Email Sai"></a></p>
 
-<img align="right" width="19%" src="art/cubes.svg" alt="">
+<img align="right" width="94" src="art/cubes.svg" alt="">
 
 ### About me
 
@@ -12,9 +12,9 @@ One detail I’m proud of in DraftLatch is the way it remembers a text selection
 
 ### Selected projects
 
-<a href="https://github.com/CodeeSAI/MindSathi"><img src="art/mindsathilink.svg" width="74%" alt="MindSathi — Memory games &amp; caregiver support. Open repository."></a><a href="https://mind-sathi-pi.vercel.app/"><img src="art/demo.svg" width="24%" alt="Open MindSathi live"></a>
-<a href="https://github.com/CodeeSAI/CineMatch"><img src="art/cinematchlink.svg" width="74%" alt="CineMatch — Film discovery &amp; watchlists. Open repository."></a><a href="https://cine-match-eight-swart.vercel.app/"><img src="art/demo.svg" width="24%" alt="Open CineMatch live"></a>
-<a href="https://github.com/CodeeSAI/SNH-StateSync"><img src="art/draftlatchlink.svg" width="74%" alt="DraftLatch — Offline release reviews. Open repository."></a><a href="https://resumepoint.green-space-2bf.workers.dev/"><img src="art/demo.svg" width="24%" alt="Open DraftLatch live"></a>
+<a href="https://github.com/CodeeSAI/MindSathi"><picture><source media="(min-width: 900px)" srcset="art/mindsathilinkwide.svg"><img src="art/mindsathilink.svg" width="74%" alt="MindSathi — Memory games &amp; caregiver support. Open repository."></picture></a><a href="https://mind-sathi-pi.vercel.app/"><picture><source media="(min-width: 900px)" srcset="art/demowide.svg"><img src="art/demo.svg" width="24%" alt="Open MindSathi live"></picture></a>
+<a href="https://github.com/CodeeSAI/CineMatch"><picture><source media="(min-width: 900px)" srcset="art/cinematchlinkwide.svg"><img src="art/cinematchlink.svg" width="74%" alt="CineMatch — Film discovery &amp; watchlists. Open repository."></picture></a><a href="https://cine-match-eight-swart.vercel.app/"><picture><source media="(min-width: 900px)" srcset="art/demowide.svg"><img src="art/demo.svg" width="24%" alt="Open CineMatch live"></picture></a>
+<a href="https://github.com/CodeeSAI/SNH-StateSync"><picture><source media="(min-width: 900px)" srcset="art/draftlatchlinkwide.svg"><img src="art/draftlatchlink.svg" width="74%" alt="DraftLatch — Offline release reviews. Open repository."></picture></a><a href="https://resumepoint.green-space-2bf.workers.dev/"><picture><source media="(min-width: 900px)" srcset="art/demowide.svg"><img src="art/demo.svg" width="24%" alt="Open DraftLatch live"></picture></a>
 
 <details>
 <summary>See the three interfaces</summary>
@@ -25,7 +25,7 @@ One detail I’m proud of in DraftLatch is the way it remembers a text selection
 
 </details>
 
-<img src="art/tools.svg" width="100%" alt="My development stack, from interface design to deployment">
+<p align="center"><img src="art/tools.svg" width="540" alt="My development stack, from interface design to deployment"></p>
 
 <details>
 <summary>All 20 tools and technologies</summary>
@@ -40,6 +40,6 @@ One detail I’m proud of in DraftLatch is the way it remembers a text selection
 
 ### Contributions
 
-<img src="art/activity.svg" width="100%" alt="Contribution calendar and animated fingerprint, with active days and longest streak">
+<p align="center"><img src="art/activity.svg" width="540" alt="Contribution calendar and animated fingerprint, with active days and longest streak"></p>
 
-Each mark represents one day. The calendar and fingerprint light up a week at a time, including contributions to private repositories.
+<sub>One mark per day, including private contributions.</sub>
