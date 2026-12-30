@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365">
-<title>317 contributions in the past 365 days. Each lit floor represents one active day.</title>
+<title>320 contributions in the past 365 days. Each lit floor represents one active day.</title>
 <defs>
 <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#145a36"/><stop offset="1" stop-color="#092017"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#baffcd"/><stop offset="1" stop-color="#40ff84" stop-opacity="0"/></radialGradient>
@@ -18,7 +18,7 @@ text{font:24px Arial,sans-serif}
 @keyframes ride{0%,11%{offset-distance:0%;opacity:0}13%,49%{opacity:1}49%,100%{offset-distance:100%}60%,100%{opacity:0}}
 }</style>
 <rect width="1000" height="365" rx="18" fill="#0b0b0b"/>
-<text x="30" y="49" style="font:bold 33px Arial" fill="white">317 contributions</text>
+<text x="30" y="49" style="font:bold 33px Arial" fill="white">320 contributions</text>
 <text x="970" y="48" text-anchor="end" fill="#dedede">46 active days · Best streak 8 days</text>
 <path d="M28 277H972" stroke="#262a27"/><path d="M28 230H972" stroke="#262a27"/><path d="M28 183H972" stroke="#262a27"/><path d="M28 136H972" stroke="#262a27"/><path d="M28 89H972" stroke="#262a27"/>
 <g text-anchor="middle" fill="#ccc"><g transform="translate(50 277)"><title>2025-12 · 0 active days</title>
