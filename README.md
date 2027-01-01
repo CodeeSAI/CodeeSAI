@@ -1,14 +1,16 @@
 <p align="center"><a href="https://rsaiganesh.netlify.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="art/still.svg"><img src="art/ink.svg" width="680" alt="R Sai Ganesh — animated binary portrait. Open portfolio."></picture></a></p>
 
-<p align="center"><sub><b>FULL-STACK DEVELOPER</b> &nbsp; / &nbsp; REACT &nbsp; + &nbsp; TYPESCRIPT</sub></p>
+<p align="center"><b>Full-stack developer with an eye for interaction design</b></p>
 
-<h3 align="center">About me</h3>
+<h3 align="center">I’m Sai Ganesh.</h3>
 
 <img align="left" src="art/mind.svg" width="14%" alt="">
 
-**Hey, I’m Sai Ganesh.**
+**Why should switching screens mean losing your place?**
 
-I design in Figma and build with React, TypeScript and Node.js. I like working on the little details that make switching devices feel natural. In DraftLatch, you can highlight a sentence on your laptop and pick up at that exact line on your phone.
+That question led me to build DraftLatch. Highlight a sentence on your laptop, open the document on your phone, and you’re back at the same line.
+
+I sketch interactions like this in Figma, then build them with React, TypeScript, and Node.js.
 
 <h3 align="center">Selected projects</h3>
 
